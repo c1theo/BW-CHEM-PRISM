@@ -1,0 +1,139 @@
+{
+  "benchmark": "BW-CHEM-PRISM-6Disc-NIST-v1",
+  "elapsed_s": 70.48,
+  "nist_species_constants": {
+    "CH4": {
+      "Tc_K": 190.564,
+      "Pc_bar": 45.992,
+      "omega": 0.01142,
+      "MW": 16.043
+    },
+    "C2H6": {
+      "Tc_K": 305.322,
+      "Pc_bar": 48.722,
+      "omega": 0.0995,
+      "MW": 30.07
+    },
+    "C3H8": {
+      "Tc_K": 369.83,
+      "Pc_bar": 42.48,
+      "omega": 0.1523,
+      "MW": 44.097
+    },
+    "nC4H10": {
+      "Tc_K": 425.125,
+      "Pc_bar": 37.96,
+      "omega": 0.2002,
+      "MW": 58.123
+    },
+    "nC5H12": {
+      "Tc_K": 469.7,
+      "Pc_bar": 33.7,
+      "omega": 0.2515,
+      "MW": 72.15
+    },
+    "CO2": {
+      "Tc_K": 304.128,
+      "Pc_bar": 73.773,
+      "omega": 0.22394,
+      "MW": 44.01
+    },
+    "N2": {
+      "Tc_K": 126.192,
+      "Pc_bar": 33.958,
+      "omega": 0.0372,
+      "MW": 28.013
+    }
+  },
+  "conservation_law_verification": {
+    "PR_EOS_VLE_Flash": {
+      "max_fugacity_err": 3.783106361270248e-11,
+      "rr_residual": 1.3877787807814457e-17,
+      "beta": 0.5862760730495427
+    },
+    "CSTR_ThermalRunaway": {
+      "ss_mass_res": 1.0498911982848025e-10,
+      "ss_energy_res": 6.677232988749893e-09,
+      "T_peak_K": 331.96148204917444
+    },
+    "PFR_CatalyticHotSpot": {
+      "enthalpy_rel_err": 1.4245832056440848e-15,
+      "T_hotspot_K": 430.71059125550846
+    },
+    "HEN_VariableCp_Pinch": {
+      "energy_bal_rel_err": 3.2663382678375295e-16,
+      "dT_min_K": 43.28739148372705
+    },
+    "Stiff_Pyrolysis_Kinetics": {
+      "mass_bal_rel_err": 1.1102230246251565e-15,
+      "stiffness_ratio": 312500.0,
+      "yield_pct": 33.903864265617706
+    },
+    "MESH_Distillation_Duty": {
+      "mass_bal_rel_err": 8.371891307978885e-09,
+      "energy_bal_rel_err": 0.0,
+      "Q_reb_MW": 0.4678008048974524
+    }
+  },
+  "dataset_npz": {
+    "file": "data/chem_6disc_datasets.npz",
+    "bytes": 241559,
+    "sha256": "ad01bfa0a84670d792283d2904886ecb17a9fe00cc62beb9510179b04bbbc623"
+  },
+  "disciplines": {
+    "PR_EOS_VLE_Flash": {
+      "direction": "upper",
+      "n_train": 90,
+      "n_cal": 40,
+      "n_test": 60,
+      "y_test_mean": 64.20692586800912,
+      "y_test_std": 31.847262897650612,
+      "coarse_test_mape_pct": 5.366085837912551
+    },
+    "CSTR_ThermalRunaway": {
+      "direction": "upper",
+      "n_train": 90,
+      "n_cal": 40,
+      "n_test": 60,
+      "y_test_mean": 373.3031561688707,
+      "y_test_std": 49.70749865782553,
+      "coarse_test_mape_pct": 11.572118808875697
+    },
+    "PFR_CatalyticHotSpot": {
+      "direction": "upper",
+      "n_train": 90,
+      "n_cal": 40,
+      "n_test": 60,
+      "y_test_mean": 475.19840010656986,
+      "y_test_std": 53.7664630897347,
+      "coarse_test_mape_pct": 1.6047517617501204
+    },
+    "HEN_VariableCp_Pinch": {
+      "direction": "lower",
+      "n_train": 90,
+      "n_cal": 40,
+      "n_test": 60,
+      "y_test_mean": 30.887366061404048,
+      "y_test_std": 16.97774678237179,
+      "coarse_test_mape_pct": 10.856303897011626
+    },
+    "Stiff_Pyrolysis_Kinetics": {
+      "direction": "lower",
+      "n_train": 90,
+      "n_cal": 40,
+      "n_test": 60,
+      "y_test_mean": 42.02020300827702,
+      "y_test_std": 14.395433828640435,
+      "coarse_test_mape_pct": 13.330823300396268
+    },
+    "MESH_Distillation_Duty": {
+      "direction": "upper",
+      "n_train": 90,
+      "n_cal": 40,
+      "n_test": 60,
+      "y_test_mean": 0.4947245513795633,
+      "y_test_std": 0.15623742898505452,
+      "coarse_test_mape_pct": 47.52439469701955
+    }
+  }
+}
